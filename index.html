@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Meester Kees - Plus en Min</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="meester-kees">
+                <img src="meester-kees.jpg" alt="Meester Kees" class="meester-kees-img">
+            </div>
+            <h1>Meester Kees</h1>
+            <p class="subtitle">Plus,- en minsommen oefenen</p>
+        </header>
+
+        <div id="start-screen" class="screen active">
+            <div class="welcome-message">
+                <h3>Welkom in mijn spelletje van 20 sommen!</h3>
+                <p>Kies zelf hieronder de maximale tijd per vraag.</p>
+            </div>
+            <div class="time-setting">
+                <label for="time-slider">Maximale tijd per vraag</label>
+                <div class="time-slider-row">
+                    <input type="range" id="time-slider" min="0" max="3" step="1" value="2">
+                    <span id="time-display" class="time-display">6s</span>
+                </div>
+                <small class="time-help">Kies uit 3, 4, 6 of 12 seconden.</small>
+            </div>
+            <button id="start-btn" class="btn btn-primary">Start Spel</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="timer-container">
+                    <div class="timer-bar">
+                        <div id="timer-fill" class="timer-fill"></div>
+                    </div>
+                    <div class="timer-text"><span id="timer">5</span>s</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question">
+                    <span id="question-text">8 + 5 = ?</span>
+                </div>
+            </div>
+
+            <div class="answers">
+                <button class="answer-btn" data-answer="0">13</button>
+                <button class="answer-btn" data-answer="1">12</button>
+                <button class="answer-btn" data-answer="2">14</button>
+                <button class="answer-btn" data-answer="3">15</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <div class="end-content">
+                <h2>Geweldig gedaan!</h2>
+                <div class="final-score">
+                    <p>Je eindscore:</p>
+                    <div class="score-display" id="final-score">0</div>
+                </div>
+                <div class="stats">
+                    <p>Goed beantwoord: <span id="correct-count">0</span></p>
+                    <p>Totaal vragen: <span id="total-count">0</span></p>
+                </div>
+                <div id="victory-float" class="victory-float">
+                    <div class="victory-item">
+                        <img src="meester-kees-eind.jpeg" alt="Meester Kees" class="victory-img">
+                        <div class="victory-text">Je hebt me verslagen!</div>
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn btn-primary">Opnieuw Spelen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
